@@ -1,3 +1,9 @@
+# v1.1.30
+## 11/29/2026
+
+1. [](#improved)
+    * Styles for the login plugin's account menu: the name in the header opens a dropdown with Profile and Logout that matches the navigation menus in both colour modes, and closes on a click elsewhere or Escape [getgrav/grav-plugin-login#353](https://github.com/getgrav/grav-plugin-login/issues/353)
+
 # v1.1.29
 ## 11/28/2026
 
