@@ -4,7 +4,7 @@
 {% if pagination|length > 1 %}
 <ul class="pagination" role="navigation" aria-label="{{ 'THEME_QUARK2.ARIA.PAGINATION'|t|e('html_attr') }}">
     {% if pagination.hasPrev %}
-        {% set url = (base_url ~ pagination.params ~ pagination.prevUrl)|replace({'//':'/'}) %}
+        {% set url = (base_url ~ pagination.params ~ pagination.prevUrl)|regex_replace('~(?<!:)/{2,}~', '/') %}
         <li><a href="{{ url }}" rel="prev"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></a></li>
     {% else %}
         <li class="disabled"><span><i class="fa-solid fa-angle-left" aria-hidden="true"></i></span></li>
@@ -14,7 +14,7 @@
         {% if paginate.isCurrent %}
             <li class="active"><span aria-current="page">{{ paginate.number }}</span></li>
         {% elseif paginate.isInDelta %}
-            {% set url = (base_url ~ pagination.params ~ paginate.url)|replace({'//':'/'}) %}
+            {% set url = (base_url ~ pagination.params ~ paginate.url)|regex_replace('~(?<!:)/{2,}~', '/') %}
             <li><a href="{{ url }}">{{ paginate.number }}</a></li>
         {% elseif paginate.isDeltaBorder %}
             <li class="disabled"><span>&hellip;</span></li>
@@ -22,7 +22,7 @@
     {% endfor %}
 
     {% if pagination.hasNext %}
-        {% set url = (base_url ~ pagination.params ~ pagination.nextUrl)|replace({'//':'/'}) %}
+        {% set url = (base_url ~ pagination.params ~ pagination.nextUrl)|regex_replace('~(?<!:)/{2,}~', '/') %}
         <li><a href="{{ url }}" rel="next"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></a></li>
     {% else %}
         <li class="disabled"><span><i class="fa-solid fa-angle-right" aria-hidden="true"></i></span></li>
