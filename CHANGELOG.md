@@ -3,6 +3,7 @@
 
 1. [](#bugfix)
     * The breadcrumbs follow the Breadcrumbs plugin's Link Trailing setting, so the current page's crumb is a link when it's turned on [getgrav/grav-plugin-breadcrumbs#41](https://github.com/getgrav/grav-plugin-breadcrumbs/issues/41)
+    * A blog post's title no longer links to the post itself on its own page. Titles in the blog list still link, and the post keeps its microformats URL [#37](https://github.com/getgrav/grav-theme-quark2/issues/37)
 
 # v1.1.30
 ## 11/30/2026

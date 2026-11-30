@@ -1,11 +1,18 @@
 {% set title_level = title_level ?: 'h2' %}
+{# On the post's own page the title doesn't link back to itself, so the h-entry gets its u-url from a <data> element instead #}
+{% set is_current = page.url == grav.page.url %}
+{% if is_current %}
+    <data class="u-url" value="{{ page.url(true) }}"></data>
+{% endif %}
 {% if page.header.link %}
     <{{ title_level }} class="p-name">
-        {% if page.header.continue_link is not same as(false) %}
+        {% if not is_current and page.header.continue_link is not same as(false) %}
         <a href="{{ page.url }}" aria-label="{{ 'THEME_QUARK2.ARIA.OPEN_POST'|t|e('html_attr') }}"><i class="fa-solid fa-angles-right u-url" aria-hidden="true"></i></a>
         {% endif %}
         <a href="{{ page.header.link }}" class="u-url">{{ page.title }}</a>
     </{{ title_level }}>
+{% elseif is_current %}
+    <{{ title_level }} class="p-name">{{ page.title }}</{{ title_level }}>
 {% else %}
     <{{ title_level }} class="p-name"><a href="{{ page.url }}" class="u-url">{{ page.title }}</a></{{ title_level }}>
 {% endif %}
