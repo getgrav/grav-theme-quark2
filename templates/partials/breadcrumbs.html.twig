@@ -1,9 +1,13 @@
-{% if breadcrumbs.get() %}
+{% set crumbs = breadcrumbs.get() %}
+{% set link_trailing = config.plugins.breadcrumbs.link_trailing %}
+{% if crumbs %}
 <nav aria-label="{{ 'THEME_QUARK2.ARIA.BREADCRUMB'|t|e('html_attr') }}">
     <ol class="breadcrumbs">
-        {% for crumb in breadcrumbs.get() %}
-            {% if loop.last %}
+        {% for crumb in crumbs %}
+            {% if loop.last and not link_trailing %}
                 <li aria-current="page">{{ crumb.title }}</li>
+            {% elseif loop.last %}
+                <li><a href="{{ crumb.url }}" aria-current="page">{{ crumb.title }}</a></li>
             {% else %}
                 <li><a href="{{ crumb.url }}">{{ crumb.title }}</a></li>
             {% endif %}

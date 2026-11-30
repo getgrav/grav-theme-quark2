@@ -1,3 +1,9 @@
+# v1.1.31
+## 11/30/2026
+
+1. [](#bugfix)
+    * The breadcrumbs follow the Breadcrumbs plugin's Link Trailing setting, so the current page's crumb is a link when it's turned on [getgrav/grav-plugin-breadcrumbs#41](https://github.com/getgrav/grav-plugin-breadcrumbs/issues/41)
+
 # v1.1.30
 ## 11/30/2026
 
