@@ -70,6 +70,27 @@
     });
   }
 
+  // The login plugin's account menu is a <details>, which stays open until its
+  // summary is clicked again. Close it on a click elsewhere and on Escape,
+  // like the nav dropdowns.
+  var accountMenus = document.querySelectorAll('details.login-status-menu');
+  if (accountMenus.length) {
+    document.addEventListener('click', function (e) {
+      accountMenus.forEach(function (d) {
+        if (d.open && !d.contains(e.target)) d.open = false;
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      accountMenus.forEach(function (d) {
+        if (!d.open) return;
+        var hadFocus = d.contains(document.activeElement);
+        d.open = false;
+        if (hadFocus) d.querySelector('summary').focus();
+      });
+    });
+  }
+
   // Mobile menu toggle. The overlay sits at the end of the page, so while it
   // is open everything except the button and the overlay is made inert: a
   // screen reader then reads the menu straight after the button, and Tab
