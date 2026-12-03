@@ -1,6 +1,8 @@
 # v1.1.32
 ## 12/03/2026
 
+1. [](#improved)
+    * Styles the Login plugin's new icon account button (Login 3.13.11): the header shows the user icon and the account name heads the menu [getgrav/grav-plugin-login#358](https://github.com/getgrav/grav-plugin-login/issues/358)
 1. [](#bugfix)
     * The pagination always links to the first and last page, so with the Pagination plugin's `delta` set you can jump back to the start or to the oldest posts, and the previous and next links have names for screen readers
 
