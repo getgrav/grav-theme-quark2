@@ -1,3 +1,9 @@
+# v1.1.32
+## 12/03/2026
+
+1. [](#bugfix)
+    * The pagination always links to the first and last page, so with the Pagination plugin's `delta` set you can jump back to the start or to the oldest posts, and the previous and next links have names for screen readers
+
 # v1.1.31
 ## 12/01/2026
 
