@@ -188,7 +188,28 @@ When `show_sidebar` is true but no sidebar plugins are enabled, the sidebar grac
 
 ### Custom CSS
 
-The theme loads `css/custom.css` last. Any rules placed there win over the theme's own styles without needing `!important`. This is the safest place to add site-specific tweaks without modifying the theme itself (so you can still pull in theme updates).
+The theme loads `css/custom.css` last if it exists, so rules placed there win over the theme's own styles without needing `!important`. Quark 2 doesn't ship this file, so one you create yourself is left alone when the theme updates. To keep all of your changes (CSS and templates) in one place, put them in a child theme instead (see Theme inheritance below).
+
+### Theme inheritance
+
+Everything inside `user/themes/quark2/` belongs to the theme, and an update copies the theme's own files back over it. To change templates such as `partials/base.html.twig` or `partials/footer.html.twig`, create a child theme that inherits from Quark 2 and holds only the files you change. `bin/plugin devtools new-theme` with the "inheritance" template creates one for you, or by hand:
+
+1. `user/themes/mytheme/mytheme.yaml`, starting with the block below, followed by a copy of `quark2.yaml`:
+   ```yaml
+   streams:
+     schemes:
+       theme:
+         type: ReadOnlyStream
+         prefixes:
+           '':
+             - 'user://themes/mytheme'
+             - 'user://themes/quark2'
+   ```
+2. `user/themes/mytheme/mytheme.php` with `namespace Grav\Theme; class Mytheme extends Quark2 {}`
+3. `user/themes/mytheme/blueprints.yaml`, a copy of Quark 2's with `name` and `slug` changed.
+4. Set `pages: theme: mytheme` in `user/config/system.yaml`.
+
+Files in `user/themes/mytheme/templates/` and `user/themes/mytheme/css/` are found before Quark 2's, so a `templates/partials/footer.html.twig` there replaces the footer without editing `base.html.twig`.
 
 ### Design tokens
 
