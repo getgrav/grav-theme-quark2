@@ -1,3 +1,9 @@
+# v1.1.33
+## 12/08/2026
+
+1. [](#bugfix)
+    * The theme no longer ships an empty `css/custom.css`, so the one you create is kept when the theme updates instead of being reset [getgrav/grav#4449](https://github.com/getgrav/grav/issues/4449)
+
 # v1.1.32
 ## 12/03/2026
 
