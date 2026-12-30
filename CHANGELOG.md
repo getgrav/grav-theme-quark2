@@ -1,3 +1,9 @@
+# v1.1.34
+## 12/30/2026
+
+1. [](#bugfix)
+    * Font variables set on `:root` in `custom.css`, as the README describes, now apply in light mode too [#38](https://github.com/getgrav/grav-theme-quark2/issues/38)
+
 # v1.1.33
 ## 12/08/2026
 
